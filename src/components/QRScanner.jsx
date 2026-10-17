@@ -20,7 +20,7 @@ export default function QRScanner({ onScan, disabled }) {
 
     scanner
       .start(
-        { facingMode: 'environment' },
+        { facingMode: 'user' },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (text) => {
           if (stopped) return;
@@ -28,7 +28,7 @@ export default function QRScanner({ onScan, disabled }) {
           setActive(false); // সফল স্ক্যানের পর ক্যামেরা বন্ধ
           onScanRef.current?.(text);
         },
-        () => {},
+        () => { },
       )
       .catch(() => {
         setError('ক্যামেরা চালু করা যায়নি। ব্রাউজারে ক্যামেরার অনুমতি দিন, অথবা নিচে টোকেন আইডি লিখুন।');
@@ -39,7 +39,7 @@ export default function QRScanner({ onScan, disabled }) {
       stopped = true;
       scanner
         .stop()
-        .catch(() => {})
+        .catch(() => { })
         .finally(() => {
           try {
             scanner.clear();
