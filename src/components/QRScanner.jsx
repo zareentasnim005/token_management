@@ -20,7 +20,7 @@ export default function QRScanner({ onScan, disabled }) {
 
     scanner
       .start(
-        { facingMode: 'user' },
+        { facingMode: 'environment' },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (text) => {
           if (stopped) return;
