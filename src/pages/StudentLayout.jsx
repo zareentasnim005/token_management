@@ -35,7 +35,7 @@ export default function StudentLayout() {
       {flow.student && (
         <div className="admin-bar">
           <div className="container admin-bar-inner">
-            <div className="admin-welcome">
+            <div className="admin-welcome" style={{ color: '#1e3a6e', fontWeight: 700, fontSize: '16px' }}>
               🧑‍🎓 {flow.student.name} <span className="mono">({flow.student.studentId})</span>
             </div>
             <div className="admin-bar-actions">
