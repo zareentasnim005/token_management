@@ -36,7 +36,7 @@ export default function StudentLayout() {
         <div className="admin-bar">
           <div className="container admin-bar-inner">
             <div className="admin-welcome" style={{ color: '#1e3a6e', fontWeight: 700, fontSize: '16px' }}>
-              🧑‍🎓 {flow.student.name} <span className="mono">({flow.student.studentId})</span>
+              {flow.student.name} <span className="mono">({flow.student.studentId})</span>
             </div>
             <div className="admin-bar-actions">
               <Link to="/student/my-tokens" className="btn btn-outline btn-sm">🎫 টোকেন লিস্ট</Link>
