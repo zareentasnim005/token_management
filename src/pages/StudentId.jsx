@@ -46,7 +46,7 @@ export default function StudentId() {
 
       setError(
         err.code === 'auth/operation-not-allowed' ||
-        err.code === 'auth/admin-restricted-operation'
+          err.code === 'auth/admin-restricted-operation'
           ? 'Firebase Authentication-এ "Anonymous" সাইন-ইন চালু করা নেই। (README ধাপ ৩ দেখুন)'
           : 'সংযোগে সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।'
       );
@@ -57,7 +57,12 @@ export default function StudentId() {
   };
 
   return (
-    <form className="card card-pad" onSubmit={submit} noValidate>
+    <form
+      className="card card-pad"
+      onSubmit={submit}
+      noValidate
+      style={{ marginTop: '40px' }}
+    >
 
       <h1 className="card-title">শিক্ষার্থী আইডি দিন</h1>
 
