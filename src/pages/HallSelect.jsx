@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getHallsForGender } from '../services/studentService.js';
 import { useFlow } from '../context/FlowContext.jsx';
-import { GENDER_LABEL, HALL_ICON } from '../config.js';
+import { HALL_ICON } from '../config.js';
 import { yearLabel } from '../utils/format.js';
 import { Alert, Spinner } from '../components/ui.jsx';
 
@@ -38,15 +38,20 @@ export default function HallSelect() {
     navigate('/student/meal');
   };
 
+  // বিভাগ/বর্ষ না থাকলে ফাঁকা "· তম বর্ষ ·" দেখানো হবে না
+  const metaParts = [
+    student.department,
+    student.year ? yearLabel(student.year) : '',
+    `আইডি: ${student.studentId}`,
+  ].filter(Boolean);
+
   return (
     <>
       <section className="card student-card">
         <div className="avatar">{student.gender === 'female' ? '👩' : '👨'}</div>
         <div>
           <div className="student-name">{student.name}</div>
-          <div className="student-meta">
-            {student.department} · {yearLabel(student.year)} · আইডি: {student.studentId}
-          </div>
+          <div className="student-meta">{metaParts.join(' · ')}</div>
         </div>
       </section>
 
@@ -70,7 +75,6 @@ export default function HallSelect() {
               <span className="option-icon">{HALL_ICON[h.gender]}</span>
               <span className="option-text">
                 <span className="option-title">{h.name}</span>
-                <span className="option-sub">{GENDER_LABEL[h.gender]}</span>
               </span>
               {selected === h.hallId && <span className="option-check">✓</span>}
             </button>
